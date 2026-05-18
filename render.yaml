@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: velora-anonymous-bot
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: velora-db
+          property: connectionString
+      - key: ADMIN_IDS
+        sync: false
+
+databases:
+  - name: velora-db
+    databaseName: velora_db
+    user: velora_user
+    plan: free
